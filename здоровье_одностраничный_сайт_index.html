@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Здоровье | Ваш гид к лучшему самочувствию</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6fbff;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0ea5a4;
+      --accent-2:#06b6d4;
+      --glass: rgba(255,255,255,0.65);
+      --shadow: 0 8px 30px rgba(8,15,30,0.06);
+      font-size:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg),#f0f7fb);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+    }
+    .container{max-width:1100px;margin:0 auto}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .badge{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:var(--shadow)}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(6,182,212,0.18)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:32px}
+    .card{background:var(--card);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+    .hero h1{font-size:32px;margin:0 0 12px}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .stats{display:flex;gap:12px}
+    .stat{background:linear-gradient(180deg,#f8ffff, #ffffff);padding:12px 14px;border-radius:12px;text-align:center;flex:1}
+    .stat strong{display:block;font-size:18px}
+
+    /* Tips */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .tip{padding:18px;border-radius:12px;background:linear-gradient(180deg,#ffffff, #fbfeff);box-shadow:0 6px 20px rgba(8,15,30,0.04)}
+    .tip h3{margin:0 0 8px;font-size:18px}
+    .tip p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Articles */
+    .articles{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .article{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbffff);box-shadow:var(--shadow)}
+    .article img{width:120px;height:80px;object-fit:cover;border-radius:10px}
+
+    /* Newsletter */
+    .newsletter{display:flex;gap:12px;align-items:center;margin-top:22px}
+    .newsletter input{flex:1;padding:12px;border-radius:10px;border:1px solid #e6eef4}
+
+    footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .articles{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      body{padding:18px}
+      .grid{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* small helpers */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#e6fffb,#f0fcff);font-weight:700;color:var(--accent)}
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;justify-content:center}
+
+    /* dark mode toggle */
+    .theme-toggle{background:#fff;border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="badge">Z</div>
+        <div>
+          <div style="font-weight:700">Здоровье</div>
+          <div style="font-size:13px;color:var(--muted)">Гид к лучшему самочувствию</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">О нас</a>
+        <a href="#tips">Советы</a>
+        <a href="#articles">Статьи</a>
+        <a class="btn" href="#contact">Связаться</a>
+      </nav>
+
+      <div class="theme-toggle" title="Переключить тему">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v2" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19v2" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.22 4.22l1.42 1.42" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.36 18.36l1.42 1.42" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 12h2" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12h2" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.22 19.78l1.42-1.42" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.36 5.64l1.42-1.42" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <small style="font-size:13px;color:var(--muted)">Светлая</small>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <span class="pill">Осознанное здоровье</span>
+        <h1>Простые привычки. Большие результаты.</h1>
+        <p class="lead">Короткие советы, научно обоснованные подходы и план улучшения самочувствия — всё на одной странице. Начните с малого и наблюдайте за результатом.</p>
+
+        <div class="stats" style="margin-bottom:16px">
+          <div class="stat">
+            <small class="muted">Шаги/день</small>
+            <strong>8 200</strong>
+          </div>
+          <div class="stat">
+            <small class="muted">Воды</small>
+            <strong>2.1 л</strong>
+          </div>
+          <div class="stat">
+            <small class="muted">Сон</small>
+            <strong>7 ч 20 м</strong>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn" href="#tips">Получить план</a>
+          <a href="#articles" style="padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--accent);font-weight:700;display:inline-block">Читать статьи →</a>
+        </div>
+
+        <div class="newsletter" style="margin-top:18px">
+          <input id="email" placeholder="Ваш email для кратких советов" aria-label="email">
+          <button class="btn" onclick="subscribe()">Подписаться</button>
+        </div>
+      </div>
+
+      <aside style="position:relative">
+        <div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <h3 style="margin:0 0 6px">Ежедневный чек-лист</h3>
+            <p class="muted" style="margin:0 0 12px">Пройдите короткий чек-лист и получите персональную рекомендацию.</p>
+            <ul style="padding-left:18px;margin:0;color:var(--muted)">
+              <li>10 минут утренней растяжки</li>
+              <li>1 стакан воды сразу после пробуждения</li>
+              <li>30 минут активности средней интенсивности</li>
+            </ul>
+          </div>
+
+          <div style="background:linear-gradient(180deg,#f0fbfa,#ffffff);padding:12px;border-radius:12px">
+            <strong>Быстрая диагностика</strong>
+            <p class="muted" style="margin:6px 0 0;font-size:13px">Ответьте на 5 вопросов и получите совет по улучшению сна.</p>
+            <a href="#contact" style="display:inline-block;margin-top:10px;text-decoration:none;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#fff,#f7fffe);font-weight:700;border:1px solid #e6f7f6;color:var(--accent)">Пройти диагностику</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="tips" class="card" style="margin-bottom:22px">
+      <h2 style="margin-top:0">Советы для здоровья</h2>
+      <p class="muted" style="margin-top:4px">Короткие, практичные и легко внедряемые привычки.</p>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="tip">
+          <h3>Сон — приоритет</h3>
+          <p>Стабильное время отхода ко сну и подъёма — один из самых сильных факторов улучшения самочувствия.</p>
+        </div>
+        <div class="tip">
+          <h3>Двигайтесь каждый день</h3>
+          <p>30 минут активности сокращают риск хронических болезней и улучшают настроение.</p>
+        </div>
+        <div class="tip">
+          <h3>Гидратация</h3>
+          <p>Пейте воду в течение дня — небольшие порции чаще эффективнее, чем много раз подряд.</p>
+        </div>
+        <div class="tip">
+          <h3>Питайтесь сбалансированно</h3>
+          <p>Добавьте больше овощей, цельных зерен и полезных жиров в рацион.</p>
+        </div>
+        <div class="tip">
+          <h3>Контроль стресса</h3>
+          <p>Короткие практики дыхания или прогулки снижают уровень стресса.</p>
+        </div>
+        <div class="tip">
+          <h3>Плановые обследования</h3>
+          <p>Регулярные визиты к врачу помогают выявлять проблемы на ранних стадиях.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Популярные статьи</h2>
+      <div class="articles">
+        <article class="article">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23e6fbff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230e7b7a' font-size='34'>Здоровье</text></svg>" alt="article">
+          <div>
+            <h3 style="margin:0 0 6px">Как наладить режим сна: 5 шагов</h3>
+            <p class="muted" style="margin:0 0 8px">Простые практики для глубокого и восстановительного сна.</p>
+            <a href="#" style="font-weight:700;color:var(--accent)">Читать →</a>
+          </div>
+        </article>
+
+        <article class="article">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23fff7ed'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23dd6b20' font-size='34'>Питание</text></svg>" alt="article">
+          <div>
+            <h3 style="margin:0 0 6px">Питание для энергии</h3>
+            <p class="muted" style="margin:0 0 8px">Как собрать тарелку, чтобы держать энергию целый день.</p>
+            <a href="#" style="font-weight:700;color:var(--accent)">Читать →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="card" style="margin-top:22px">
+      <h2 style="margin-top:0">О проекте</h2>
+      <p class="muted">Этот проект — набор простых и проверенных рекомендаций, которые помогут вам начать заботиться о своём здоровье без лишнего стресса. Контент создан для ознакомления и не заменяет консультацию врача.</p>
+    </section>
+
+    <section id="contact" class="card" style="margin-top:18px">
+      <h2 style="margin-top:0">Связаться с нами</h2>
+      <p class="muted">Есть вопрос или хотите персональную программу? Напишите нам.</p>
+      <form onsubmit="event.preventDefault(); sendMessage();" style="display:grid;gap:10px;margin-top:12px">
+        <input id="name" placeholder="Ваше имя" required style="padding:12px;border-radius:10px;border:1px solid #e6eef4">
+        <input id="email2" placeholder="Email" type="email" required style="padding:12px;border-radius:10px;border:1px solid #e6eef4">
+        <textarea id="message" placeholder="Сообщение" rows="4" style="padding:12px;border-radius:10px;border:1px solid #e6eef4"></textarea>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn" type="submit">Отправить</button>
+          <small class="muted">Мы ответим в течение 48 часов</small>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <p>© <strong>Здоровье</strong> — Все права защищены. Сделано с заботой о вас.</p>
+    </footer>
+  </div>
+
+  <script>
+    function subscribe(){
+      const e = document.getElementById('email').value.trim();
+      if(!e || !e.includes('@')){alert('Введите корректный email');return}
+      alert('Спасибо! Вы подписаны.');
+      document.getElementById('email').value='';
+    }
+    function sendMessage(){
+      const n=document.getElementById('name').value.trim();
+      const e=document.getElementById('email2').value.trim();
+      const m=document.getElementById('message').value.trim();
+      if(!n||!e||!m){alert('Заполните все поля');return}
+      alert('Сообщение отправлено. Спасибо, '+n+'!');
+      document.getElementById('name').value='';
+      document.getElementById('email2').value='';
+      document.getElementById('message').value='';
+    }
+  </script>
+</body>
+</html>
